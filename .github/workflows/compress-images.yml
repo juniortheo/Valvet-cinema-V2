@@ -1,0 +1,53 @@
+name: Compress uploaded images
+
+# Photographs uploaded through the site manager arrive at full phone
+# resolution — often 3 to 5 MB each. This shrinks them automatically so
+# visitors on mobile data never download them at that size.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/images/**'
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compress-images
+  cancel-in-progress: false
+
+jobs:
+  compress:
+    # Never react to our own commit, or the job would trigger itself forever.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+
+      - name: Compress anything oversized
+        run: python3 scripts/compress_images.py
+
+      - name: Report images nothing points at
+        run: python3 scripts/find_unused_images.py
+
+      - name: Commit the smaller files
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to commit — all images were already within limits."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Compress uploaded images automatically"
+          git push

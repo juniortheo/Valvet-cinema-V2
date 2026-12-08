@@ -135,6 +135,40 @@ The consent notice required by the brief is already shown under the form.
 
 ---
 
+## Keeping the site fast
+
+Photographs uploaded through the site manager arrive at full phone
+resolution — often 3 to 5 MB each. A GitHub Action handles this
+automatically, so nobody has to remember.
+
+**`.github/workflows/compress-images.yml`** runs whenever anything in
+`assets/images/` changes. It shrinks oversized photos in place (longest edge
+2000px, under ~400 KB), commits the smaller files, and lists any images that
+nothing on the site points at.
+
+It never renames a file. The site manager writes the uploaded filename
+straight into `content/*.json`, so a rename — even `.JPG` to `.jpg` — would
+leave a broken image on the live site.
+
+Run either script by hand any time:
+
+```bash
+python3 scripts/compress_images.py      # shrink anything oversized
+python3 scripts/find_unused_images.py   # list images nothing points at
+```
+
+The unused-image script only reports. It never deletes, because a photo may
+have been uploaded ready to use in a moment.
+
+### Two habits worth passing on
+
+- **Save once.** Every save in the site manager publishes the site. Twelve
+  saves is twelve deploys. Make all the changes, then save.
+- Photo size no longer matters — upload straight from the phone and let the
+  Action deal with it.
+
+---
+
 ## Deploying
 
 `netlify.toml` is committed, so Netlify needs no configuration: publish

@@ -48,7 +48,7 @@ collections:
   # ---------------------------------------------------------------
   - name: past
     label: "Past events"
-    description: "Every screening you have done. The first one in this list is shown on the homepage as 'Our last event'."
+    description: "Every screening you have done. The first one in this list is shown on the homepage as 'Our last event'. Tip: make all your changes first, then Save once."
     files:
       - name: past
         label: "Past events"
@@ -80,7 +80,7 @@ collections:
                 required: false
                 summary: "{{fields.alt}}"
                 fields:
-                  - { label: "Photograph", name: image, widget: image }
+                  - { label: "Photograph", name: image, widget: image, hint: "Photos straight from a phone are fine — they are shrunk automatically after you save." }
                   - { label: "Description", name: alt, widget: string, hint: "Describe the photo for people using screen readers." }
 
   # ---------------------------------------------------------------
@@ -88,7 +88,7 @@ collections:
   # ---------------------------------------------------------------
   - name: gallery
     label: "Gallery"
-    description: "Photographs on the gallery page. Add, reorder or delete freely."
+    description: "Photographs on the gallery page. Add, reorder or delete freely. Tip: make all your changes first, then Save once — every save publishes the site."
     files:
       - name: gallery
         label: "Gallery photographs"
@@ -101,7 +101,7 @@ collections:
             summary: "{{fields.alt}}"
             required: false
             fields:
-              - { label: "Photograph", name: image, widget: image }
+              - { label: "Photograph", name: image, widget: image, hint: "Photos straight from a phone are fine — they are shrunk automatically after you save." }
               - { label: "Description", name: alt, widget: string, hint: "Describe the photo for people using screen readers." }
 
   # ---------------------------------------------------------------
