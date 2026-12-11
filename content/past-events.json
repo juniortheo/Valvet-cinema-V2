@@ -1,8 +1,8 @@
 {
   "events": [
     {
-      "slug": "the-devil-wears-prada-2",
       "title": "The Devil Wears Prada 2",
+      "slug": "the-devil-wears-prada-2",
       "heading": "An unforgettable night",
       "text": "We showed the newly released The Devil Wears Prada 2, followed by an incredible music performance by Sema Sole and electrifying sound by Chris Ruti.",
       "date": "",
@@ -17,8 +17,8 @@
       "photos": []
     },
     {
-      "slug": "black-swan",
       "title": "Black Swan",
+      "slug": "black-swan",
       "heading": "A memorable and beautiful first event",
       "text": "We showed the classic psychological horror film Black Swan and ended the night with an amazing performance by the one and only Sheja Lau.",
       "date": "Saturday 28 March 2026",
@@ -27,7 +27,7 @@
       "film": "Black Swan (2010), dir. Darren Aronofsky",
       "music": "Sheja Lau",
       "sound": "",
-      "poster": "",
+      "poster": "/assets/images/film-01.jpg",
       "cover": "",
       "ticket": "",
       "photos": []
