@@ -52,7 +52,9 @@ em,.i{font-style:italic}
 /* ---------- header ---------- */
 header{border-bottom:1px solid var(--line);background:var(--bg)}
 .nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem 2rem;padding:.9rem 0}
-.logo{font:400 1.3rem/1.05 var(--logo);color:#5c0800;text-decoration:none;text-align:center}
+.logo{display:inline-flex;align-items:center;text-decoration:none;line-height:0}
+.logo img{height:42px;width:auto;display:block}
+@media(max-width:640px){.logo img{height:36px}}
 .nav ul{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;list-style:none;padding:0;margin:0}
 .nav ul a{text-decoration:none;color:var(--mute)}
 .nav ul a:hover,.nav ul a[aria-current=page]{color:var(--ink)}
@@ -170,7 +172,7 @@ footer p{color:#e6e6e6}
 footer h3{color:#fff}
 .fgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
 .fgrid h3{font-size:1.5rem;margin-bottom:.5rem}
-.flogo{font:400 1.6rem/1.05 var(--logo);display:inline-block;text-align:center;margin-bottom:.8rem;color:#fff}
+.flogo{height:54px;width:auto;display:block;margin-bottom:1rem}
 .icons{display:flex;gap:1.1rem;list-style:none;padding:0;margin:1rem 0 0}
 .icons a{color:#fff;display:block}
 .icons a:hover{opacity:.7}

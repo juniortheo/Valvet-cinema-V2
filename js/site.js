@@ -88,7 +88,9 @@ function renderHeader(page){
 
   host.innerHTML = banner+
     '<header><div class="wrap nav">'+
-      '<a class="logo" href="/" aria-label="Velvet Cinema">Velvet<br>Cinema</a>'+
+      '<a class="logo" href="/" aria-label="Velvet Cinema">'+
+        '<img src="/assets/logo-wine.png" alt="Velvet Cinema" width="286" height="120">'+
+      '</a>'+
       '<nav aria-label="Main"><ul>'+items+'</ul></nav>'+
     '</div></header>';
 }
@@ -107,7 +109,7 @@ function renderFooter(){
   '<footer><div class="wrap">'+
     '<div class="fgrid">'+
       '<div>'+
-        '<h3 class="flogo" aria-label="Velvet Cinema">Velvet<br>Cinema</h3>'+
+        '<img class="flogo" src="/assets/logo-cream.png" alt="Velvet Cinema" width="286" height="120">'+
         '<p>An independent pop-up cinema in Kigali, Rwanda.</p>'+
         '<ul class="icons">'+social+'</ul>'+
       '</div>'+
