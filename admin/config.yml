@@ -94,7 +94,7 @@ collections:
                 required: false
                 summary: "{{fields.alt}}"
                 fields:
-                  - { label: "Photograph", name: image, widget: image, hint: "Photos straight from a phone are fine — they are shrunk automatically after you save." }
+                  - { label: "Photograph", name: image, widget: image, hint: "Photos straight from a phone are fine — they are shrunk right here in your browser before they upload, so even a 30 MB photo is quick." }
                   - { label: "Description", name: alt, widget: string, hint: "Describe the photo for people using screen readers." }
 
   # ---------------------------------------------------------------
@@ -115,7 +115,7 @@ collections:
             summary: "{{fields.alt}}"
             required: false
             fields:
-              - { label: "Photograph", name: image, widget: image, hint: "Photos straight from a phone are fine — they are shrunk automatically after you save." }
+              - { label: "Photograph", name: image, widget: image, hint: "Photos straight from a phone are fine — they are shrunk right here in your browser before they upload, so even a 30 MB photo is quick." }
               - { label: "Description", name: alt, widget: string, hint: "Describe the photo for people using screen readers." }
 
   # ---------------------------------------------------------------
