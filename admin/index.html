@@ -8,6 +8,10 @@
 <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url">
 </head>
 <body>
-<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<!-- Pinned on purpose. Unpinned, this URL serves whatever version is newest,
+     so the site manager could change or break without anything changing here.
+     To move to a newer version, change the number below and check that
+     signing in, editing and saving all still work. -->
+<script src="https://unpkg.com/@sveltia/cms@5.10.0/dist/sveltia-cms.js"></script>
 </body>
 </html>

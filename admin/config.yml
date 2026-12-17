@@ -12,6 +12,20 @@ public_folder: "/assets/images"
 
 publish_mode: simple
 
+# Photographs are shrunk in the browser BEFORE they are uploaded, so a 10 MB
+# photo straight from a phone arrives as a few hundred KB. This keeps the
+# repository small and the site fast, and it means nothing has to be
+# compressed afterwards.
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
 collections:
 
   # ---------------------------------------------------------------
