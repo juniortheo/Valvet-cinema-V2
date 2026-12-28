@@ -5,6 +5,17 @@ backend:
   name: github
   repo: juniortheo/Valvet-cinema-V2
   branch: main
+  # Saving no longer publishes the site. Each save is written to GitHub with
+  # "[skip ci]" in its message, which tells Netlify not to build.
+  #
+  # Keisha publishes when she is finished, with the "Publish Changes" button
+  # in the header. That is answered by .github/workflows/publish-changes.yml.
+  #
+  # Why: publishing costs Netlify credits, and the free allowance is roughly
+  # 15-20 publishes a month. Publishing on every save used it up in two
+  # evenings, after which Netlify stopped publishing and her saves silently
+  # stopped reaching the site. An editing session now costs one publish.
+  skip_ci: true
 
 # Where uploaded photographs are stored, and the path written into content.
 media_folder: "assets/images"
