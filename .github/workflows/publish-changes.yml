@@ -1,0 +1,53 @@
+name: Publish changes
+
+# WHY THIS EXISTS
+#
+# Every save in the site manager used to publish the site, and every publish
+# costs Netlify credits. A busy evening of editing could use a whole month's
+# allowance, and when the allowance ran out Netlify quietly stopped
+# publishing — saves appeared to do nothing at all.
+#
+# So the site manager is now set to `skip_ci: true` (see admin/config.yml).
+# Its saves carry "[skip ci]" in the commit message, which tells Netlify not
+# to build. Nothing is published until Keisha presses "Publish Changes" in
+# the site manager header.
+#
+# Pressing that button sends GitHub a repository_dispatch event, which starts
+# this workflow. All this workflow does is add one empty commit WITHOUT the
+# "[skip ci]" marker — and that is what Netlify notices and builds.
+#
+# The point of doing it this way: there is nothing for Keisha to set up, and
+# no secret to store anywhere. A whole editing session costs one publish
+# instead of one per save.
+
+on:
+  repository_dispatch:
+    types: [sveltia-cms-publish]
+  workflow_dispatch:        # lets you publish by hand from the Actions tab
+
+permissions:
+  contents: write
+
+# If she presses Publish twice, let the first finish and skip the duplicate -
+# there is no point paying for two builds of the same content.
+concurrency:
+  group: publish-changes
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Add a commit Netlify will build
+        run: |
+          git config user.name  "Velvet Cinema site manager"
+          git config user.email "velvetcinemakgl@gmail.com"
+          # --allow-empty: we are not changing any file, only signalling
+          # Netlify that the saved changes should now go live.
+          # Keep "[skip ci]" OUT of this message or nothing will build.
+          git commit --allow-empty -m "Publish the saved changes"
+          git push origin HEAD:main

@@ -1,15 +1,18 @@
 name: Compress uploaded images
 
-# Photographs uploaded through the site manager arrive at full phone
-# resolution — often 3 to 5 MB each. This shrinks them automatically so
-# visitors on mobile data never download them at that size.
+# Photographs are now shrunk in the browser BEFORE they are uploaded (see
+# media_libraries in admin/config.yml), so they arrive at a sensible size
+# and there is normally nothing left for this to do.
+#
+# It is kept as a safety net for photographs added some other way - dropped
+# straight into the repository, say. It runs ONLY when you start it by hand,
+# because when it ran automatically it pushed a commit of its own, and that
+# commit published the site a second time and cost a second lot of credits.
+#
+# To run it: GitHub > Actions tab > "Compress uploaded images" > Run workflow.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'assets/images/**'
-  workflow_dispatch:        # lets you run it by hand from the Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
