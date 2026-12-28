@@ -16,6 +16,54 @@
       "ticket": "/assets/images/Untitled - August 21, 2026 at 14.58.19-8.jpeg",
       "photos": [
         {
+          "image": "/assets/images/tdwp2-09.webp",
+          "alt": "A large group of guests in front of The Devil Wears Prada 2 backdrop"
+        },
+        {
+          "image": "/assets/images/tdwp2-03.webp",
+          "alt": "Friends laughing around a wooden table with drinks"
+        },
+        {
+          "image": "/assets/images/tdwp2-02.webp",
+          "alt": "Fresh popcorn being scooped from the machine"
+        },
+        {
+          "image": "/assets/images/tdwp2-12.webp",
+          "alt": "A DJ mixing at an outdoor deck"
+        },
+        {
+          "image": "/assets/images/tdwp2-10.webp",
+          "alt": "Three guests posing in front of The Devil Wears Prada 2 backdrop"
+        },
+        {
+          "image": "/assets/images/tdwp2-11.webp",
+          "alt": "Two guests striking a pose in front of the film backdrop"
+        },
+        {
+          "image": "/assets/images/tdwp2-13.webp",
+          "alt": "Guests filming and cheering outside the venue"
+        },
+        {
+          "image": "/assets/images/tdwp2-04.webp",
+          "alt": "Guests gathered around a table in the evening light"
+        },
+        {
+          "image": "/assets/images/tdwp2-05.webp",
+          "alt": "A speaker with a microphone in blue light"
+        },
+        {
+          "image": "/assets/images/tdwp2-06.webp",
+          "alt": "A speaker with a microphone seated on a stool in red light"
+        },
+        {
+          "image": "/assets/images/tdwp2-07.webp",
+          "alt": "Two characters from The Devil Wears Prada 2 on the screen"
+        },
+        {
+          "image": "/assets/images/tdwp2-08.webp",
+          "alt": "The audience watching The Devil Wears Prada 2"
+        },
+        {
           "image": "/assets/images/tdwp2-01.webp",
           "alt": "A scene from The Devil Wears Prada 2 on the screen"
         }
@@ -82,9 +130,62 @@
       "music": "",
       "sound": "",
       "poster": "/assets/images/Untitled - October 05, 2026 at 11.11.51-2.png",
-      "cover": "",
+      "cover": "/assets/images/american-psycho-08.webp",
       "ticket": "/assets/images/Untitled - October 05, 2026 at 11.11.51-18.jpeg",
-      "photos": []
+      "photos": [
+        {
+          "image": "/assets/images/american-psycho-08.webp",
+          "alt": "Four guests in Halloween costumes, one in a ghost mask"
+        },
+        {
+          "image": "/assets/images/american-psycho-01.webp",
+          "alt": "Two painted jack-o'-lanterns beside glowing candles"
+        },
+        {
+          "image": "/assets/images/american-psycho-11.webp",
+          "alt": "A guitarist playing an electric guitar in low light"
+        },
+        {
+          "image": "/assets/images/american-psycho-13.webp",
+          "alt": "Guests in costume talking under red light"
+        },
+        {
+          "image": "/assets/images/american-psycho-06.webp",
+          "alt": "Three guests in front of newspaper covered in red handprints"
+        },
+        {
+          "image": "/assets/images/american-psycho-07.webp",
+          "alt": "Two guests posing beside red handprints on newspaper"
+        },
+        {
+          "image": "/assets/images/american-psycho-12.webp",
+          "alt": "Two guests smiling in front of the Halloween wall"
+        },
+        {
+          "image": "/assets/images/american-psycho-05.webp",
+          "alt": "A guest holding up his ticket at night"
+        },
+        {
+          "image": "/assets/images/american-psycho-10.webp",
+          "alt": "A guitarist's effects pedals on a patterned rug"
+        },
+        {
+          "image": "/assets/images/american-psycho-09.webp",
+          "alt": "A round mirror with a message written on it in red"
+        },
+        {
+          "image": "/assets/images/american-psycho-02.webp",
+          "alt": "A business card scene from American Psycho on the screen"
+        },
+        {
+          "image": "/assets/images/american-psycho-03.webp",
+          "alt": "An exercise scene from American Psycho on the screen"
+        },
+        {
+          "image": "/assets/images/american-psycho-04.webp",
+          "alt": "A raincoat scene from American Psycho on the screen"
+        }
+      ]
     }
   ]
 }
