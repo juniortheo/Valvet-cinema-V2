@@ -32,7 +32,8 @@ The client manages everything at **`/admin`** on the live site —
 e.g. `https://your-site.netlify.app/admin`.
 
 She signs in with GitHub. Every change she makes is committed to this repo
-and Netlify redeploys automatically, so nothing can be lost and every edit
+and the site is republished when she presses Publish Changes, so nothing can
+be lost and every edit
 has a history.
 
 **What she can do there:**
@@ -137,14 +138,18 @@ The consent notice required by the brief is already shown under the form.
 
 ## Keeping the site fast
 
-Photographs uploaded through the site manager arrive at full phone
-resolution — often 3 to 5 MB each. A GitHub Action handles this
-automatically, so nobody has to remember.
+Photographs are shrunk **in the browser, before they are uploaded**. The
+`media_libraries` block in `admin/config.yml` converts anything raster to
+WebP at a maximum of 2000px, quality 82. A 30 MB photo straight off a camera
+arrives as a few hundred KB, and the upload is quick.
 
-**`.github/workflows/compress-images.yml`** runs whenever anything in
-`assets/images/` changes. It shrinks oversized photos in place (longest edge
-2000px, under ~400 KB), commits the smaller files, and lists any images that
-nothing on the site points at.
+This replaced a GitHub Action that compressed photos *after* the fact. The
+Action pushed a commit of its own, and that commit published the site a
+second time — so every upload cost two lots of Netlify credits.
+
+**`.github/workflows/compress-images.yml`** is still there as a safety net
+for photos added some other way, but it now runs **only when started by
+hand**, from the Actions tab.
 
 It never renames a file. The site manager writes the uploaded filename
 straight into `content/*.json`, so a rename — even `.JPG` to `.jpg` — would
@@ -160,19 +165,34 @@ python3 scripts/find_unused_images.py   # list images nothing points at
 The unused-image script only reports. It never deletes, because a photo may
 have been uploaded ready to use in a moment.
 
-### Two habits worth passing on
+### Publishing
 
-- **Save once.** Every save in the site manager publishes the site. Twelve
-  saves is twelve deploys. Make all the changes, then save.
-- Photo size no longer matters — upload straight from the phone and let the
-  Action deal with it.
+Saving no longer publishes the site. `skip_ci: true` in `admin/config.yml`
+puts `[skip ci]` in every save's commit message, which tells Netlify to leave
+it alone.
+
+When the editing is finished, **Publish Changes** in the site manager header
+sends GitHub a `repository_dispatch` event. That starts
+`.github/workflows/publish-changes.yml`, which adds one empty commit without
+the `[skip ci]` marker — and *that* is what Netlify builds.
+
+Nothing to configure, and no deploy hook or secret stored anywhere.
+
+Why it matters: Netlify's free plan is roughly 15–20 publishes a month.
+Publishing on every save used a month's worth in two evenings, after which
+Netlify stopped publishing — and saves silently stopped reaching the live
+site, which looks exactly like the site manager being broken. An editing
+session now costs one publish.
+
+To publish by hand instead: Actions tab → *Publish changes* → Run workflow.
 
 ---
 
 ## Deploying
 
 `netlify.toml` is committed, so Netlify needs no configuration: publish
-directory `.`, no build command. Pushing to `main` redeploys automatically.
+directory `.`, no build command. Pushing to `main` redeploys automatically,
+unless the commit message contains `[skip ci]` (see Publishing, above).
 It also sets the clean URLs in the table above and long-lived caching for
 images.
 
